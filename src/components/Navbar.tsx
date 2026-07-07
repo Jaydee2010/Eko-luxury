@@ -1,8 +1,13 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { getGeneralWhatsAppUrl } from "../utils";
 
-export default function Navbar() {
+interface NavbarProps {
+  currentView: string;
+  onViewChange: (view: string) => void;
+}
+
+export default function Navbar({ currentView, onViewChange }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -19,65 +24,110 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Fleet", href: "#fleet" },
-    { name: "Apartments", href: "#apartments" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "Contact", href: "#contact" },
+    { name: "Rent a Car", view: "home", href: "#home" },
+    { name: "Short Service Apartments", view: "service-apartments", href: "#service-apartments" },
+    { name: "About Us", view: "home", isAnchor: true, href: "#about" },
+    { name: "Contact", view: "home", isAnchor: true, href: "#contact" },
   ];
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof navLinks[0]) => {
+    e.preventDefault();
+    setIsOpen(false);
+
+    if (link.isAnchor) {
+      if (currentView !== "home") {
+        // Change view to home, and after a brief render delay, scroll to section
+        onViewChange("home");
+        setTimeout(() => {
+          const element = document.getElementById(link.href.substring(1));
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 150);
+      } else {
+        const element = document.getElementById(link.href.substring(1));
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    } else {
+      onViewChange(link.view);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
           ? "glass-nav py-4 shadow-xl"
-          : "bg-transparent py-6"
+          : "bg-[#0B0B0B]/90 backdrop-blur-md border-b border-gray-900 lg:bg-transparent lg:backdrop-blur-none lg:border-none py-6"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="flex flex-col items-start group">
+          <button
+            onClick={() => {
+              onViewChange("home");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="flex flex-col items-start group focus:outline-none text-left cursor-pointer"
+          >
             <span className="font-serif text-lg sm:text-2xl font-bold tracking-wider text-white group-hover:text-[#D4AF37] transition-colors duration-300">
               EKO LUXURY
             </span>
             <span className="text-[9px] sm:text-[10px] tracking-[0.25em] text-[#D4AF37] uppercase font-sans font-medium">
               Rides & Apartments
             </span>
-          </a>
+          </button>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="font-sans text-[13px] font-medium tracking-wider text-gray-300 hover:text-[#D4AF37] transition-colors duration-300 uppercase"
-              >
-                {link.name}
-              </a>
-            ))}
+          <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+            {navLinks.map((link) => {
+              // Active class checking
+              const isActive = link.isAnchor
+                ? currentView === "home" && window.location.hash === link.href
+                : currentView === link.view;
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link)}
+                  className={`font-sans text-[12px] font-semibold tracking-widest transition-colors duration-300 uppercase ${
+                    isActive ? "text-[#D4AF37]" : "text-gray-300 hover:text-[#D4AF37]"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </div>
 
           {/* Contact / CTA Button */}
           <div className="hidden lg:flex items-center space-x-4">
             <a
               href="tel:+2348107837959"
-              className="flex items-center space-x-2 text-gray-300 hover:text-[#D4AF37] transition-colors duration-300 text-sm font-medium"
+              className="flex items-center space-x-2 text-gray-300 hover:text-[#D4AF37] transition-colors duration-300 text-xs font-medium"
             >
-              <Phone className="w-4 h-4 text-[#D4AF37]" />
+              <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>+234 810 783 7959</span>
             </a>
-            <a
-              href={getGeneralWhatsAppUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="px-5 py-2.5 rounded bg-gradient-to-r from-[#D4AF37] to-[#F3D062] hover:from-[#b58d27] hover:to-[#D4AF37] text-black font-semibold text-xs uppercase tracking-widest shadow-lg shadow-[#D4AF37]/10 transition-all duration-300 transform hover:-translate-y-0.5"
+            <button
+              onClick={() => {
+                onViewChange("home");
+                setTimeout(() => {
+                  const element = document.getElementById("booking-section");
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                  }
+                }, 100);
+              }}
+              className="px-5 py-2.5 rounded bg-gradient-to-r from-[#D4AF37] to-[#F3D062] hover:from-[#b58d27] hover:to-[#D4AF37] text-black font-semibold text-xs uppercase tracking-widest shadow-lg shadow-[#D4AF37]/10 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
             >
               Book Now
-            </a>
+            </button>
           </div>
 
           {/* Mobile menu button */}
@@ -118,34 +168,49 @@ export default function Navbar() {
         </div>
 
         <div className="flex flex-col space-y-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="font-sans text-sm font-semibold tracking-widest text-gray-300 hover:text-[#D4AF37] transition-colors duration-300 uppercase py-2 border-b border-gray-800"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.isAnchor
+              ? currentView === "home" && window.location.hash === link.href
+              : currentView === link.view;
+
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link)}
+                className={`font-sans text-xs font-semibold tracking-widest transition-colors duration-300 uppercase py-2 border-b border-gray-800/60 block ${
+                  isActive ? "text-[#D4AF37] border-b border-[#D4AF37]" : "text-gray-300 hover:text-[#D4AF37]"
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
           <a
             href="tel:+2348107837959"
-            className="flex items-center space-x-3 text-gray-300 hover:text-[#D4AF37] text-sm font-medium py-2"
+            className="flex items-center space-x-3 text-gray-300 hover:text-[#D4AF37] text-xs font-medium py-2"
           >
-            <Phone className="w-5 h-5 text-[#D4AF37]" />
+            <Phone className="w-4 h-4 text-[#D4AF37]" />
             <span>+234 810 783 7959</span>
           </a>
-          <a
-            href={getGeneralWhatsAppUrl()}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setIsOpen(false)}
-            className="w-full text-center py-3 rounded bg-gradient-to-r from-[#D4AF37] to-[#F3D062] text-black font-semibold text-xs uppercase tracking-widest shadow-lg transition-colors duration-300 block"
+          <button
+            onClick={() => {
+              setIsOpen(false);
+              onViewChange("home");
+              setTimeout(() => {
+                const element = document.getElementById("booking-section");
+                if (element) {
+                  element.scrollIntoView({ behavior: "smooth" });
+                }
+              }, 150);
+            }}
+            className="w-full text-center py-3 rounded bg-gradient-to-r from-[#D4AF37] to-[#F3D062] text-black font-semibold text-xs uppercase tracking-widest shadow-lg transition-all duration-300 cursor-pointer"
           >
-            Book via WhatsApp
-          </a>
+            Book Now
+          </button>
         </div>
       </div>
     </nav>
   );
 }
+

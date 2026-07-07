@@ -93,7 +93,7 @@ export const fleet: Vehicle[] = [
     id: "range-rover-auto",
     name: "Range Rover Autobiography",
     category: "SUVs",
-    image: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&q=80&w=1200",
+    image: "/src/assets/images/gold_range_rover_1783445417403.jpg",
     price: "From ₦350,000 / Day",
     features: ["All-Terrain Capability", "Commanding View", "Heated/Cooled Seats", "Extra-Legroom Cabin"]
   },
@@ -109,7 +109,7 @@ export const fleet: Vehicle[] = [
     id: "merc-sprinter-exec",
     name: "Mercedes-Benz Sprinter VIP",
     category: "Luxury Vans",
-    image: "https://images.unsplash.com/photo-1532581291347-9c39cf10a73c?auto=format&fit=crop&q=80&w=1200",
+    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=1200",
     price: "From ₦300,000 / Day",
     features: ["9 Executive Captain Chairs", "Smart TV & Wi-Fi", "Private partition", "Mini Bar Setup"]
   },
@@ -117,7 +117,7 @@ export const fleet: Vehicle[] = [
     id: "rolls-royce-ghost",
     name: "Rolls-Royce Ghost",
     category: "Wedding Cars",
-    image: "https://images.unsplash.com/photo-1632245889029-e406faaa34cd?auto=format&fit=crop&q=80&w=1200",
+    image: "/src/assets/images/lavender_rolls_royce_1783444861192.jpg",
     price: "From ₦1,200,000 / Day",
     features: ["Starlight Headliner", "Coach Doors", "Unmatched Opulence", "The Ultimate Statement"]
   }
@@ -220,5 +220,56 @@ export const whyChooseUs = [
     title: "Excellent Customer Service",
     description: "Dedicated hospitality from booking to checkout and trip completion.",
     icon: "Award"
+  }
+];
+
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export const carFaqs: FAQ[] = [
+  {
+    question: "How do I book a vehicle?",
+    answer: "Select your preferred car model, fill out the dynamic reservation form, or click any 'Book Now' button to connect directly with our 24/7 reservation desk on WhatsApp. We confirm bookings in minutes."
+  },
+  {
+    question: "Do you offer chauffeur-driven services?",
+    answer: "Yes, our luxury vehicles are primarily provided with professional, vetted, and highly experienced chauffeurs who are fully familiar with Lagos traffic dynamics. Self-drive options are also available subject to strict verification."
+  },
+  {
+    question: "What are your requirements for self-drive rentals?",
+    answer: "For self-drive options, clients must provide a valid driver's license, a government-issued ID (International Passport or National ID), and a refundable security deposit. All details are verified prior to car release."
+  },
+  {
+    question: "Do you support airport meet-and-greets?",
+    answer: "Absolutely. Our chauffeur can meet you right outside the arrivals terminal at Murtala Muhammed International Airport (MMIA) with a name sign, assist with your luggage, and escort you to your air-conditioned premium vehicle."
+  },
+  {
+    question: "What is your cancellation and reservation modification policy?",
+    answer: "We understand travel plans change. You can modify or cancel your booking free of charge up to 24 hours before your scheduled pickup. Cancellations within 24 hours may attract a small processing fee."
+  }
+];
+
+export const apartmentFaqs: FAQ[] = [
+  {
+    question: "What amenities are included in your serviced apartments?",
+    answer: "Our apartments are fully furnished to elite standards. They include 24/7 electricity (with backup generators), high-speed unlimited Wi-Fi, modern kitchens with complete utensils, smart TVs with premium channels, fully air-conditioned rooms, and round-the-clock professional security."
+  },
+  {
+    question: "What are the check-in and check-out times?",
+    answer: "Standard check-in is at 2:00 PM and check-out is at 12:00 PM. However, since our desk is open 24/7, we are happy to arrange flexible early check-ins or late check-outs based on availability."
+  },
+  {
+    question: "Is daily housekeeping provided?",
+    answer: "Yes, our professional housekeeping team provides daily cleaning, fresh linens, and sanitation of the entire apartment at no extra charge, ensuring a spotless and hygienic stay."
+  },
+  {
+    question: "Are your apartments safe and secure?",
+    answer: "Your safety is our top priority. Our apartments are located in upscale, gated residential estates with double-layered security, 24/7 armed estate guards, CCTV surveillance, and secure private parking slots."
+  },
+  {
+    question: "Can I host events, parties, or large gatherings in the apartments?",
+    answer: "To maintain tranquility and safety for all residents, loud parties, events, and commercial shoots are strictly prohibited unless special written authorization is requested and granted beforehand."
   }
 ];
