@@ -1,0 +1,6 @@
+{
+  "name": "Eko Luxury Rides & Service Apartments",
+  "description": "Premium luxury car rental and fully serviced apartments company in Lagos, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
